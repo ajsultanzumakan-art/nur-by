@@ -4,28 +4,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#080a0d">
-<title>NUR_BY — Protocol 0</title>
+<title>NUR_BY — Protocol 01</title>
 <style>
-:root{color-scheme:dark;--bg:#080a0d;--panel:#10151b;--line:#26313b;--muted:#83909b;--text:#e9f0f4;--green:#8af0bd;--red:#ff7777}
+:root{color-scheme:dark;--bg:#080a0d;--line:#26313b;--muted:#83909b;--text:#e9f0f4;--green:#8af0bd;--red:#ff7777}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#15232a 0%,#080a0d 55%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:grid;place-items:center;padding:22px}
-main{width:min(100%,520px);border:1px solid var(--line);background:linear-gradient(160deg,rgba(17,24,31,.97),rgba(9,12,16,.98));border-radius:22px;padding:clamp(22px,6vw,36px);box-shadow:0 24px 90px #0009}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:34px}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#15232a 0%,#080a0d 55%);color:var(--text);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;display:grid;place-items:center;padding:18px}
+main{width:min(100%,560px);border:1px solid var(--line);background:linear-gradient(160deg,rgba(17,24,31,.97),rgba(9,12,16,.98));border-radius:22px;padding:clamp(20px,5vw,34px);box-shadow:0 24px 90px #0009}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:30px}
 .brand{font-weight:800;letter-spacing:.22em;font-size:13px}
-.status{font:11px ui-monospace,monospace;color:var(--green);border:1px solid #28543f;padding:5px 9px;border-radius:99px;letter-spacing:.12em}
+.status{font:10px ui-monospace,monospace;color:var(--green);border:1px solid #28543f;padding:5px 9px;border-radius:99px;letter-spacing:.12em}
 .kicker{color:var(--muted);font:11px ui-monospace,monospace;letter-spacing:.2em;text-transform:uppercase}
-h1{font-size:clamp(30px,8vw,42px);line-height:1.08;margin:10px 0 12px;letter-spacing:-.04em}
-.intro{color:#aab6bf;margin:0 0 28px}
-.rule{height:1px;background:var(--line);margin:24px 0}
-.riddle{border:1px solid var(--line);background:#0b1015;border-radius:15px;padding:20px;margin-bottom:20px}
-.riddle small{color:var(--green);font:11px ui-monospace,monospace;letter-spacing:.16em}
-.riddle p{font-size:18px;margin:12px 0 0}
+h1{font-size:clamp(29px,8vw,40px);line-height:1.1;margin:10px 0 12px;letter-spacing:-.04em}
+.intro{color:#aab6bf;margin:0 0 24px}
+.rule{height:1px;background:var(--line);margin:22px 0}
+.riddle{border:1px solid var(--line);background:#0b1015;border-radius:15px;padding:18px;margin-bottom:14px}
+.riddle small{color:var(--green);font:10px ui-monospace,monospace;letter-spacing:.16em}
+.riddle p{font:15px/1.8 ui-monospace,monospace;letter-spacing:.06em;margin:12px 0 0;overflow-wrap:anywhere}
+.clue{border:1px solid #25313a;border-radius:12px;padding:14px 16px;color:#aab6bf;font-size:13px;margin:14px 0 20px}
+.clue strong{color:var(--green);font-family:ui-monospace,monospace}
 label{display:block;color:#aab6bf;font-size:13px;margin:0 0 8px}
 input{width:100%;padding:15px 16px;border-radius:12px;border:1px solid #34424d;background:#080c10;color:var(--text);font:inherit;outline:none}
 input:focus{border-color:var(--green);box-shadow:0 0 0 3px #8af0bd18}
 button{width:100%;border:0;border-radius:12px;padding:15px 18px;margin-top:12px;background:var(--green);color:#07110c;font-weight:800;font-size:14px;letter-spacing:.12em;cursor:pointer}
 button:active{transform:translateY(1px)}
-button.secondary{background:#1b2830;color:var(--text);border:1px solid #34434d}
 .feedback{min-height:24px;margin:12px 2px 0;font-size:13px;color:var(--red)}
 .hidden{display:none!important}
 .success{text-align:center;padding:22px 0 8px}
@@ -37,60 +38,64 @@ button.secondary{background:#1b2830;color:var(--text);border:1px solid #34434d}
 </head>
 <body>
 <main>
-  <div class="top">
-    <div class="brand">NUR_BY</div>
-    <div class="status">● SYSTEM ONLINE</div>
-  </div>
+  <div class="top"><div class="brand">NUR_BY</div><div class="status">● SYSTEM ONLINE</div></div>
   <section id="challenge">
-    <div class="kicker">Restricted access / Protocol 0</div>
-    <h1>Ты добрался<br>до последнего этапа.</h1>
-    <p class="intro">Система обнаружила незавершённый протокол. Реши последнюю загадку, чтобы продолжить.</p>
+    <div class="kicker">Restricted access / Protocol 01</div>
+    <h1>Три печати.<br>Одна истина.</h1>
+    <p class="intro">Перед тобой три надписи на языке VÆR'N. Ровно одна из них истинна. Определи, какая печать говорит правду.</p>
     <div class="rule"></div>
     <div class="riddle">
-      <small>ЗАГАДКА № 04</small>
-      <p>Чем больше меня забирают, тем больше я становлюсь. Что я?</p>
+      <small>INSCRIPTIO I — SAVA</small>
+      <p>TOR VEK.</p>
+    </div>
+    <div class="riddle">
+      <small>INSCRIPTIO II — TOR</small>
+      <p>NETH AR.</p>
+    </div>
+    <div class="riddle">
+      <small>INSCRIPTIO III — NETH</small>
+      <p>SAVA VEK NUL TOR VEK.</p>
+    </div>
+    <div class="clue"><div class="kicker" style="margin-bottom:8px">Fragmentum / найденный фрагмент</div>
+      <strong>AR</strong> — истинно<br><strong>VEK</strong> — не / ложно<br><strong>NUL</strong> — и
     </div>
     <form id="answerForm">
-      <label for="answer">Введи ответ</label>
-      <input id="answer" name="answer" autocomplete="off" placeholder="ТВОЙ ОТВЕТ..." maxlength="60" required>
+      <label for="answer">Какая печать истинна?</label>
+      <input id="answer" name="answer" autocomplete="off" placeholder="ВВЕДИ НАЗВАНИЕ ПЕЧАТИ..." maxlength="30" required>
       <button type="submit">ПРОВЕРИТЬ</button>
       <div class="feedback" id="feedback" role="status" aria-live="polite"></div>
     </form>
   </section>
   <section id="complete" class="success hidden">
-    <div class="check">✓</div>
-    <div class="kicker">Access granted</div>
-    <h2>ЭТАП ПРОЙДЕН</h2>
-    <p>Ответ принят. Протокол готов к продолжению.</p>
+    <div class="check">✓</div><div class="kicker">Access granted</div>
+    <h2>ЭТАП ПРОЙДЕН</h2><p>Печать распознана. Протокол готов к продолжению.</p>
     <button id="nextButton">ДАЛЬШЕ</button>
   </section>
   <section id="final" class="success hidden">
-    <div class="check">✓</div>
-    <div class="kicker">Protocol 0 / Complete</div>
-    <h2>ВЫ ПРОШЛИ.</h2>
-    <p>Все этапы этого протокола завершены.</p>
+    <div class="check">✓</div><div class="kicker">Protocol 01 / Complete</div>
+    <h2>ВЫ ПРОШЛИ.</h2><p>Все этапы этого протокола завершены.</p>
     <div class="status" style="display:inline-block">ACCESS GRANTED</div>
   </section>
-  <div class="footer">NUR_BY // ACCESS TERMINAL // V.0.1</div>
+  <div class="footer">NUR_BY // ACCESS TERMINAL // V.0.2</div>
 </main>
 <script>
-const form = document.getElementById('answerForm');
-const answer = document.getElementById('answer');
-const feedback = document.getElementById('feedback');
-const challenge = document.getElementById('challenge');
-const complete = document.getElementById('complete');
-const finalScreen = document.getElementById('final');
-form.addEventListener('submit', (event) => {
+const form=document.getElementById('answerForm');
+const answer=document.getElementById('answer');
+const feedback=document.getElementById('feedback');
+const challenge=document.getElementById('challenge');
+const complete=document.getElementById('complete');
+const finalScreen=document.getElementById('final');
+form.addEventListener('submit',event=>{
   event.preventDefault();
-  const value = answer.value.trim().toLocaleLowerCase('ru-RU').replaceAll('ё','е');
-  if (['яма','яму'].includes(value)) {
+  const value=answer.value.trim().toLocaleUpperCase('en-US');
+  if(value==='SAVA'){
     challenge.classList.add('hidden');
     complete.classList.remove('hidden');
-  } else {
-    feedback.textContent = 'ОТВЕТ НЕ ПРИНЯТ. ПОПРОБУЙ ЕЩЁ РАЗ.';
+  }else{
+    feedback.textContent='ОТВЕТ НЕ ПРИНЯТ. ПРОВЕРЬ ЛОГИЧЕСКИЕ СВЯЗИ.';
   }
 });
-document.getElementById('nextButton').addEventListener('click', () => {
+document.getElementById('nextButton').addEventListener('click',()=>{
   complete.classList.add('hidden');
   finalScreen.classList.remove('hidden');
 });
