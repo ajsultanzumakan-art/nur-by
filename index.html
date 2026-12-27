@@ -71,9 +71,38 @@ button:active{transform:translateY(1px)}
     <h2>ЭТАП ПРОЙДЕН</h2><p>Печать распознана. Протокол готов к продолжению.</p>
     <button id="nextButton">ДАЛЬШЕ</button>
   </section>
-  <section id="final" class="success hidden">
-    <div class="check">✓</div><div class="kicker">Protocol 01 / Complete</div>
-    <h2>ВЫ ПРОШЛИ.</h2><p>Все этапы этого протокола завершены.</p>
+  <section id="final" class="hidden">
+    <div class="kicker">Protocol 02 / Lingua obscura</div>
+    <h1>Vael'keth<br>oruun sai.</h1>
+    <p class="intro">⟊⟒⟟⟐ ⌁⟟⟒⟊ · ⟐⟟⌁⟒ ⟊⟒⟟⟐</p>
+    <div class="rule"></div>
+    <div class="riddle">
+      <small>FRAGMENTUM A</small>
+      <p>NAI = VOR<br>VOR = ESH<br>ESH ≠ NAI</p>
+    </div>
+    <div class="riddle">
+      <small>FRAGMENTUM B</small>
+      <p>THA NAI-OR.<br>OR VEK-THA.<br>VEK NAI-OR.</p>
+    </div>
+    <div class="riddle">
+      <small>FRAGMENTUM C</small>
+      <p>⟊⟒⟟⟐ : 03 / 01 / 04 / 01<br>⌁⟟⟒⟊ : 02 / 05 / 02</p>
+    </div>
+    <div class="clue">
+      <div class="kicker" style="margin-bottom:8px">Ultima quaestio</div>
+      <strong>Q:</strong> OR-THA NAI VEK?<br>
+      <span style="color:#aab6bf">Ответ — одно слово. Не используй переводчик: здесь нет языка, который он мог бы распознать.</span>
+    </div>
+    <form id="finalForm">
+      <label for="finalAnswer">ВВЕДИ ОТВЕТ</label>
+      <input id="finalAnswer" autocomplete="off" placeholder="..." maxlength="40" required>
+      <button type="submit">ОТПРАВИТЬ</button>
+      <div class="feedback" id="finalFeedback" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+  <section id="victory" class="success hidden">
+    <div class="check">✓</div><div class="kicker">Protocol 02 / Complete</div>
+    <h2>ВЫ ПРОШЛИ.</h2><p>Последний ответ принят.</p>
     <div class="status" style="display:inline-block">ACCESS GRANTED</div>
   </section>
   <div class="footer">NUR_BY // ACCESS TERMINAL // V.0.2</div>
@@ -98,6 +127,16 @@ form.addEventListener('submit',event=>{
 document.getElementById('nextButton').addEventListener('click',()=>{
   complete.classList.add('hidden');
   finalScreen.classList.remove('hidden');
+});
+document.getElementById('finalForm').addEventListener('submit',event=>{
+  event.preventDefault();
+  const value=document.getElementById('finalAnswer').value.trim().toLocaleUpperCase('en-US');
+  if(value==='ORUN'){
+    finalScreen.classList.add('hidden');
+    document.getElementById('victory').classList.remove('hidden');
+  }else{
+    document.getElementById('finalFeedback').textContent='ОТВЕТ НЕ ПРИНЯТ.';
+  }
 });
 </script>
 </body>
