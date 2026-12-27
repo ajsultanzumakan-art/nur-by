@@ -72,29 +72,34 @@ button:active{transform:translateY(1px)}
     <button id="nextButton">ДАЛЬШЕ</button>
   </section>
   <section id="final" class="hidden">
-    <div class="kicker">Protocol 02 / Lingua obscura</div>
-    <h1>Vael'keth<br>oruun sai.</h1>
-    <p class="intro">⟊⟒⟟⟐ ⌁⟟⟒⟊ · ⟐⟟⌁⟒ ⟊⟒⟟⟐</p>
+    <div class="kicker">Protocol 02 / The Namar Archive</div>
+    <h1>Последняя<br>надпись.</h1>
+    <p class="intro">На стене архива сохранился фрагмент языка народа Намар. Переводчика нет. Есть только три записи, оставленные разными писцами.</p>
     <div class="rule"></div>
     <div class="riddle">
-      <small>FRAGMENTUM A</small>
-      <p>NAI = VOR<br>VOR = ESH<br>ESH ≠ NAI</p>
+      <small>ТАБЛИЧКА I — ПУТЬ</small>
+      <p>𐓘𐓚𐓘 · 𐓛𐓞𐓘<br>𐓛𐓞𐓘 · 𐓜𐓘𐓚</p>
     </div>
     <div class="riddle">
-      <small>FRAGMENTUM B</small>
-      <p>THA NAI-OR.<br>OR VEK-THA.<br>VEK NAI-OR.</p>
+      <small>ТАБЛИЧКА II — ПАМЯТЬ</small>
+      <p>𐓜𐓘𐓚 · 𐓞𐓘𐓛<br>𐓞𐓘𐓛 · 𐓘𐓚𐓘</p>
     </div>
     <div class="riddle">
-      <small>FRAGMENTUM C</small>
-      <p>⟊⟒⟟⟐ : 03 / 01 / 04 / 01<br>⌁⟟⟒⟊ : 02 / 05 / 02</p>
+      <small>ТАБЛИЧКА III — ПОСЛЕДНЯЯ СТРОКА</small>
+      <p>𐓘𐓚𐓘 · 𐓞𐓘𐓛 · 𐓜𐓘𐓚<br>𐓛𐓞𐓘 · 𐓘𐓚𐓘</p>
     </div>
     <div class="clue">
-      <div class="kicker" style="margin-bottom:8px">Ultima quaestio</div>
-      <strong>Q:</strong> OR-THA NAI VEK?<br>
-      <span style="color:#aab6bf">Ответ — одно слово. Не используй переводчик: здесь нет языка, который он мог бы распознать.</span>
+      <div class="kicker" style="margin-bottom:8px">ПОЛЕВАЯ ЗАПИСЬ</div>
+      В языке Намар один и тот же знак никогда не меняет значения.<br>
+      Точка разделяет слова. Повтор строки означает повтор смысла.<br>
+      <span style="color:#aab6bf">Архивариус оставил только одно замечание: «Начало указывает на конец, но конец не указывает на начало».</span>
+    </div>
+    <div class="riddle">
+      <small>ВОПРОС ИЗ АРХИВА</small>
+      <p>𐓘𐓚𐓘 · 𐓛𐓞𐓘 · 𐓜𐓘𐓚 ?</p>
     </div>
     <form id="finalForm">
-      <label for="finalAnswer">ВВЕДИ ОТВЕТ</label>
+      <label for="finalAnswer">ВВЕДИ ОТВЕТ — ОДНО СЛОВО</label>
       <input id="finalAnswer" autocomplete="off" placeholder="..." maxlength="40" required>
       <button type="submit">ОТПРАВИТЬ</button>
       <div class="feedback" id="finalFeedback" role="status" aria-live="polite"></div>
@@ -131,7 +136,7 @@ document.getElementById('nextButton').addEventListener('click',()=>{
 document.getElementById('finalForm').addEventListener('submit',event=>{
   event.preventDefault();
   const value=document.getElementById('finalAnswer').value.trim().toLocaleUpperCase('en-US');
-  if(value==='ORUN'){
+  if(value==='NAMAR'){
     finalScreen.classList.add('hidden');
     document.getElementById('victory').classList.remove('hidden');
   }else{
