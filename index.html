@@ -72,38 +72,26 @@ button:active{transform:translateY(1px)}
     <button id="nextButton">ДАЛЬШЕ</button>
   </section>
   <section id="final" class="hidden">
-    <div class="kicker">Protocol 02 / The Namar Archive</div>
-    <h1>Последняя<br>надпись.</h1>
-    <p class="intro">На стене архива сохранился фрагмент языка народа Намар. Переводчика нет. Есть только три записи, оставленные разными писцами.</p>
+    <div class="kicker">Protocol 02 / Ainu language</div>
+    <h1>Последний<br>перевод.</h1>
+    <p class="intro">Это не выдуманный шифр. Перед тобой фраза на айнском языке — реальном языке коренного народа айну, который сохраняют и документируют исследователи.</p>
     <div class="rule"></div>
     <div class="riddle">
-      <small>ТАБЛИЧКА I — ПУТЬ</small>
-      <p>𐓘𐓚𐓘 · 𐓛𐓞𐓘<br>𐓛𐓞𐓘 · 𐓜𐓘𐓚</p>
-    </div>
-    <div class="riddle">
-      <small>ТАБЛИЧКА II — ПАМЯТЬ</small>
-      <p>𐓜𐓘𐓚 · 𐓞𐓘𐓛<br>𐓞𐓘𐓛 · 𐓘𐓚𐓘</p>
-    </div>
-    <div class="riddle">
-      <small>ТАБЛИЧКА III — ПОСЛЕДНЯЯ СТРОКА</small>
-      <p>𐓘𐓚𐓘 · 𐓞𐓘𐓛 · 𐓜𐓘𐓚<br>𐓛𐓞𐓘 · 𐓘𐓚𐓘</p>
+      <small>ФРАЗА ИЗ КОРПУСА АЙНСКОГО ЯЗЫКА</small>
+      <p>kotan kor utar aep uwekarpare pa</p>
     </div>
     <div class="clue">
-      <div class="kicker" style="margin-bottom:8px">ПОЛЕВАЯ ЗАПИСЬ</div>
-      В языке Намар один и тот же знак никогда не меняет значения.<br>
-      Точка разделяет слова. Повтор строки означает повтор смысла.<br>
-      <span style="color:#aab6bf">Архивариус оставил только одно замечание: «Начало указывает на конец, но конец не указывает на начало».</span>
-    </div>
-    <div class="riddle">
-      <small>ВОПРОС ИЗ АРХИВА</small>
-      <p>𐓘𐓚𐓘 · 𐓛𐓞𐓘 · 𐓜𐓘𐓚 ?</p>
+      <div class="kicker" style="margin-bottom:8px">ЗАДАНИЕ</div>
+      Определи полный смысл фразы. Порядок слов важен: в айнском языке сказуемое обычно стоит в конце предложения.<br><br>
+      <span style="color:#aab6bf">Ответ введи по-русски, короткой фразой.</span>
     </div>
     <form id="finalForm">
-      <label for="finalAnswer">ВВЕДИ ОТВЕТ — ОДНО СЛОВО</label>
-      <input id="finalAnswer" autocomplete="off" placeholder="..." maxlength="40" required>
+      <label for="finalAnswer">ЧТО ПРОИЗОШЛО?</label>
+      <input id="finalAnswer" autocomplete="off" placeholder="ТВОЙ ПЕРЕВОД..." maxlength="100" required>
       <button type="submit">ОТПРАВИТЬ</button>
       <div class="feedback" id="finalFeedback" role="status" aria-live="polite"></div>
     </form>
+    <p class="footer" style="text-align:left;line-height:1.7">Источник фразы: Glossed Audio Corpus of Ainu Folklore, NINJAL. Это подлинный пример, а не искусственно составленная фраза.</p>
   </section>
   <section id="victory" class="success hidden">
     <div class="check">✓</div><div class="kicker">Protocol 02 / Complete</div>
@@ -136,7 +124,7 @@ document.getElementById('nextButton').addEventListener('click',()=>{
 document.getElementById('finalForm').addEventListener('submit',event=>{
   event.preventDefault();
   const value=document.getElementById('finalAnswer').value.trim().toLocaleUpperCase('en-US');
-  if(value==='NAMAR'){
+  if(['ЖИТЕЛИ ДЕРЕВНИ СОБРАЛИ ЕДУ','ЖИТЕЛИ ПОСЕЛЕНИЯ СОБРАЛИ ЕДУ','THE VILLAGERS GATHERED FOOD'].includes(value)){
     finalScreen.classList.add('hidden');
     document.getElementById('victory').classList.remove('hidden');
   }else{
